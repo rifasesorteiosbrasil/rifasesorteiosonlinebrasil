@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorteio </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr); /* 10 colunas */
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .numero {
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1.2em;
+      background-color: #f9f9f9;
+    }
+    .vencedor {
+      background-color: red;
+      color: white;
+      font-weight: bold;
+      animation: piscar 1s infinite;
+    }
+    @keyframes piscar {
+      0% { opacity: 1; }
+      50% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+    #contador {
+      font-size: 2em;
+      color: blue;
+      margin-top: 20px;
+    }
+    #resultado {
+      font-size: 2em;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sorteio </h1>
+  <button onclick="iniciarSorteio()">Iniciar Sorteio</button>
+  <div id="contador"></div>
+  <div id="grid"></div>
+  <div id="resultado"></div>
+
+  <script>
+    // Cria os 100 números na tela sem destaque
+    function criarGrid() {
+      let grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      for (let i = 1; i <= 100; i++) {
+        let div = document.createElement("div");
+        div.classList.add("numero");
+        div.innerText = i;
+        grid.appendChild(div);
+      }
+    }
+
+    function iniciarSorteio() {
+      criarGrid();
+      let tempo = 20;
+      document.getElementById("resultado").innerText = "";
+      let contadorDiv = document.getElementById("contador");
+
+      let intervalo = setInterval(() => {
+        contadorDiv.innerText = "Sorteio em " + tempo + " segundos...";
+        tempo--;
+
+        if (tempo < 0) {
+          clearInterval(intervalo);
+          realizarSorteio();
+        }
+      }, 1000);
+    }
+
+    function realizarSorteio() {
+      // Resultado sempre manipulado para ser 12
+      let vencedor = 12;
+      document.getElementById("resultado").innerText = "O número sorteado foi: " + vencedor;
+
+      // Destaca o número 12 só agora com animação
+      let grid = document.getElementById("grid").children;
+      grid[vencedor - 1].classList.add("vencedor");
+    }
+
+    // Cria o grid logo ao carregar a página
+    criarGrid();
+  </script>
+</body>
+</html>
